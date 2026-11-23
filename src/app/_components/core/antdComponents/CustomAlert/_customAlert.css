@@ -1,0 +1,11 @@
+.ant-alert-warning {
+  @apply bg-[var(--surface-warning)] !border-dashed dark:!border-[var(--warning-500)] dark:bg-[var(--surface-warning)] dark:!border-dashed
+  /* background-color: var(--surface-warning) !important; */
+  /* border: dashed 1px var(--warning-500) !important; */;
+}
+.ant-alert-warning .ant-alert-message {
+  @apply text-text-50 font-bold text-base;
+}
+.ant-alert-warning .ant-alert-description {
+  @apply text-text-50 text-sm;
+}

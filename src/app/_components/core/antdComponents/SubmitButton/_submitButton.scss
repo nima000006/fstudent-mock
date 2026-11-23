@@ -1,0 +1,7 @@
+@import "../../../assets/styles/abstract/variables";
+.submit-button {
+  direction: ltr;
+  span {
+    @include body-regular;
+  }
+}

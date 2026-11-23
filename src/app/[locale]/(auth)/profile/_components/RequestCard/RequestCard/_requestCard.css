@@ -1,0 +1,3 @@
+.profile-container .ant-btn-variant-text {
+  @apply text-primary-600;
+}

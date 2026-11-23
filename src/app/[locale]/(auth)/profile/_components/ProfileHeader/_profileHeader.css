@@ -1,0 +1,6 @@
+.profile-header-container .css-dev-only-do-not-override-7db8fa .ant-btn-variant-text {
+  @apply text-error-600;
+}
+.profile-header-custom-button{
+  padding-inline: 3rem !important
+}

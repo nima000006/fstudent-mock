@@ -1,0 +1,9 @@
+.custom-radio-group-container .ant-radio-group {
+  @apply w-full flex mt-4;
+}
+.custom-radio-group-container .ant-radio-group .ant-radio-wrapper {
+  @apply flex items-center justify-center;
+}
+.custom-radio-group-container .ant-radio-wrapper-checked {
+  @apply bg-bg-1;
+}

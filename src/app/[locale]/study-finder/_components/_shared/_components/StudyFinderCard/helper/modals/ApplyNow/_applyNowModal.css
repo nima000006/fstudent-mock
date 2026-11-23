@@ -1,0 +1,3 @@
+.apply-now-modal .ant-modal-mask {
+  backdrop-filter: blur(10px);
+}

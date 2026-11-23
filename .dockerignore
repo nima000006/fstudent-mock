@@ -1,0 +1,18 @@
+/helm
+helm
+
+.vscode
+.husky
+
+
+# local env files
+.env*.local
+
+*.md
+
+*.yaml
+*.yml
+
+.git
+.git/*.*
+Dockerfile

@@ -1,0 +1,6 @@
+.ant-picker {
+  width: 100%;
+}
+.ant-form-item-has-error .ant-picker {
+  background-color: var(--error-500-10) !important;
+}

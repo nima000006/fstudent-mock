@@ -1,0 +1,28 @@
+.custom-calendar-root {
+  position: relative;
+
+  .is-calendar-loading {
+    opacity: 0.2 !important;
+  }
+  .is-calendar-empty {
+    .ant-picker-panel {
+      opacity: 0.2 !important;
+    }
+  }
+  .custom-calendar-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .ant-picker-calendar-header {
+    .ant-select-selector {
+      min-width: 150px;
+    }
+  }
+}
+.hide-year {
+  .ant-picker-calendar-mode-switch {
+    display: none;
+  }
+}

@@ -1,0 +1,35 @@
+@import "../../../assets/styles/abstract/variables";
+.custom-time-picker {
+  .ant-form-item-label {
+    label {
+      @include body-regular;
+    }
+  }
+  .ant-picker-input {
+    @include body-regular;
+  }
+  .ant-form-item-explain-error {
+    color: $error-500;
+    font-family: "DanaFaNum";
+    font-style: normal;
+    font-weight: 500;
+    font-size: $s-12;
+    text-align: right;
+  }
+  .ant-picker-input {
+    @include body-regular;
+  }
+  .vertical-label {
+    .ant-form-item-row {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: $s-4 !important;
+    }
+  }
+}
+.ant-picker-time-panel {
+  .ant-picker-content {
+    direction: ltr !important;
+  }
+}

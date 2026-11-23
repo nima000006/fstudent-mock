@@ -1,0 +1,28 @@
+.pdf-holder {
+  display: flex;
+  flex-direction: column;
+}
+.pdf-uploaded-container {
+  opacity: 0.4;
+}
+.image-uploaded-preview {
+  object-fit: cover;
+  opacity: 0.4;
+  border-radius: 8px;
+}
+.download-btn-container {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.toolbar-wrapper span {
+  font-size: 1.2rem;
+}
+.corrupt-file-container {
+  display: flex;
+  justify-content: center;
+  max-width: 150px;
+  font-size: 10px;
+  color: rgb(222, 41, 41);
+  word-break: break-all;
+}

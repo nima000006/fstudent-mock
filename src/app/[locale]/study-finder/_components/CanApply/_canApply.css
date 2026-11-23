@@ -1,0 +1,3 @@
+.ant-btn:hover svg {
+  fill: var(--primary-700);
+}

@@ -1,0 +1,13 @@
+.ant-pagination-next {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+.ant-pagination-prev {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+.ant-pagination-disabled {
+  opacity: 0.2;
+}

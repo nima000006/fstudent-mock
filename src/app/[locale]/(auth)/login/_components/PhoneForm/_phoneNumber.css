@@ -1,0 +1,9 @@
+.login-phone {
+  direction: ltr;
+}
+.phoneNumber .ant-form-item-no-colon {
+  display: none;
+}
+.login-phone .ant-select-selection-item {
+  font-size: 12px !important;
+}

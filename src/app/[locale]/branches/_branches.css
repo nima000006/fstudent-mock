@@ -1,0 +1,12 @@
+.branches-container .ant-modal-content {
+  @apply relative !p-0;
+}
+.branches-container .ant-modal-header {
+  @apply sticky top-0 z-10 shadow-sm;
+}
+.branches-container .ant-modal-body {
+  @apply !px-6;
+}
+.branches-container .ant-modal-close-icon {
+  @apply !hidden;
+}

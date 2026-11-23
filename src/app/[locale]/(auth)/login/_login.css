@@ -1,0 +1,17 @@
+.login-page-container .ant-tabs-tab-btn {
+  color: var(--text-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+.login-page-container .ant-tabs-tab-active .ant-tabs-tab-icon svg {
+  fill: var(--primary-700);
+}
+
+.login-page-container .ant-tabs-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}

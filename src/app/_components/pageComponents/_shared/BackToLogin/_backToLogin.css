@@ -1,0 +1,6 @@
+.back-to-login svg {
+  fill: var(--primary-600);
+}
+.back-to-login svg:hover {
+  opacity: 0.5;
+}
