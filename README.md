@@ -32,5 +32,5 @@ Open [http://localhost:3000/en](http://localhost:3000/en). Do not point a demo a
 ## Checks and documentation
 
 - `npm run type-check` runs TypeScript; `npm run build` builds the app with its current environment.
-- `npm test -- --runInBand` runs the Jest suite; `node --test scripts/demo-db/accounts.test.mjs` runs the focused demo-account tests (with optional disposable database coverage).
+- `npm test -- --runInBand` runs the Jest suite; `node --experimental-transform-types --test scripts/demo-db/accounts.test.mjs` runs the focused demo-account tests (with optional disposable database coverage).
 - [Business overview](./docs/BUSINESS_OVERVIEW.md) and [technical overview](./docs/TECHNICAL_OVERVIEW.md).
