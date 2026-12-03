@@ -6,7 +6,7 @@ A portfolio demo of a multilingual international-student admissions flow. Browse
 
 ## Try the demo
 
-- Choose **Continue as demo student** on the sign-in screen. The sample account works without a database; it still needs the app's Auth.js secret.
+- Choose **Try the sample account** on the sign-in screen. The sample account works without a database; it still needs the app's Auth.js secret.
 - To try registration, use a fictional name and an address such as `reviewer@example.com`. The app accepts only `example.com`, `example.org`, `example.net` or `.test` addresses. Set a fictional password, then sign in with your new account. No verification email, password reset email or SMS is sent.
 - Demo sessions expire after eight hours. Do not enter real applicant information or upload actual documents.
 
