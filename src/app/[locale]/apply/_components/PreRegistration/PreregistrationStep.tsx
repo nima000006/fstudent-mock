@@ -1,6 +1,7 @@
 import { Form, Progress } from "antd";
 import { useTranslations } from "next-intl";
 import React, { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import AdditionalInfo from "./_components/AdditionalInfo/AdditionalInfo";
 import SaorgConfirmation from "./_components/SaorgConfirmation/SaorgConfirmation";
 import PreregistrationPayment from "./_components/PreregistrationPayment/PreregistrationPayment";
@@ -11,12 +12,14 @@ const PreregistrationStep = ({ outerStepPrev }: { outerStepPrev: () => void }) =
   const [innerStep, setInnerStep] = useState(0);
 
   const t = useTranslations();
+  const params = useSearchParams();
+  const requestId = params.get("requestId") ?? params.get("info");
   const [form] = Form.useForm<AdditionalFormType>();
 
    //? ================================  Api Calls ================================
    // get country residence
     const { data: countryResidence, isFetching: countryResidenceLoading } =
-      usePreRegistrationCountryResidence();
+      usePreRegistrationCountryResidence(requestId);
 
   //* ================================ Util Functions ================================
   const next = () => {
@@ -34,11 +37,11 @@ const PreregistrationStep = ({ outerStepPrev }: { outerStepPrev: () => void }) =
     },
     {
       id: "22",
-      content: <SaorgConfirmation data={countryResidence} prev={prev} form={form}/>,
+      content: <SaorgConfirmation data={countryResidence} prev={prev} next={next} form={form}/>,
     },
     {
       id: "23",
-      content: <PreregistrationPayment prev={prev} />,
+      content: <PreregistrationPayment prev={prev} requestId={requestId} />,
     },
   ];
 

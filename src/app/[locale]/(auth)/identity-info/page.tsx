@@ -1,4 +1,5 @@
 "use client";
+import { USE_MOCK } from "@/configs/global";
 import useAlert from "@/hooks/useAlert/useAlert";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -47,7 +48,7 @@ const IdentityInfo = () => {
   // onSuccess
   function onSuccess() {
     message.success(t("successfully_registered"));
-    router.push("/login");
+    router.push(USE_MOCK ? "/profile" : "/login");
   }
 
   // onError
@@ -63,9 +64,9 @@ const IdentityInfo = () => {
       birthDate: dayjs(values?.birthDate)?.format(""),
       lastName: values?.lastName,
       middleName: values?.middleName,
-      gender: values?.gender,
+      gender: Number((values.gender as unknown as {code?:number})?.code ?? values.gender),
       firstName: values?.firstName,
-      nationalityRegionId: values?.nationality,
+      nationalityRegionId: String((values.nationality as unknown as {code?:number})?.code ?? values.nationality),
     });
   };
   return (
@@ -94,6 +95,7 @@ const IdentityInfo = () => {
                 <aside className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-8">
                   <CustomSelect
                     name="nationality"
+                    form={form}
                     options={countries?.map((item: any) => {
                       return {
                         title: item?.title,
@@ -133,6 +135,7 @@ const IdentityInfo = () => {
                   />
                   <CustomSelect
                     name="gender"
+                    form={form}
                     options={[
                       { title: t("man"), id: 1 },
                       { title: t("woman"), id: 2 },

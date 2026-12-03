@@ -1,3 +1,7 @@
+import { USE_MOCK } from "@/configs/global";
+import { setMockStatus } from "@/lib/mock/admissionsDemo";
+import { useRouter } from "@/i18n/routing";
+import useAlert from "@/hooks/useAlert/useAlert";
 import React from "react";
 import { useTranslations } from "next-intl";
 import CustomButton from "@/app/_components/core/antdComponents/CustomButton/CustomButton";
@@ -11,8 +15,25 @@ const data = {
   tax: "3",
 };
 
-const PreregistrationPayment = ({ prev }: { prev: () => void }) => {
+const PreregistrationPayment = ({ prev, requestId }: { prev: () => void; requestId: string | null }) => {
   const t = useTranslations();
+  const router = useRouter();
+  const { message } = useAlert();
+  const [pending, setPending] = React.useState(false);
+
+  const simulatePayment = async () => {
+    if (!USE_MOCK || !requestId) return;
+    setPending(true);
+    try {
+      await setMockStatus(Number(requestId), 4);
+      message.success(t("demo_payment_complete"));
+      router.replace("/profile");
+    } catch (error) {
+      message.error(error instanceof Error ? error.message : t("unknown_error"));
+    } finally {
+      setPending(false);
+    }
+  };
   return (
     <div className="flex flex-col grow gap-6 md:gap-8 2xl:gap-10 md:p-4 2xl:p-6 bg-bg-0 rounded-3xl">
       {/* title */}
@@ -60,8 +81,11 @@ const PreregistrationPayment = ({ prev }: { prev: () => void }) => {
           icon={<LeftOrRightArrowIcon position="right" />}
           iconPosition="end"
           type="primary"
+          loading={pending}
+          disabled={USE_MOCK && !requestId}
+          onClick={simulatePayment}
         >
-          {t("pay_now")}
+          {t(USE_MOCK ? "demo_payment_button" : "pay_now")}
         </CustomButton>
       </div>
     </div>

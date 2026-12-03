@@ -90,6 +90,7 @@ export type AllCoursesByCourseAdvanceFilterRequestModel = {
   groupId: number;
   pageNumber: number;
   pageSize: number;
+  countries?: number[];
   provinceRegionIds: number[];
   semesters: number[];
 };

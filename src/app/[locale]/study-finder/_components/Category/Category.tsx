@@ -34,6 +34,7 @@ const Category = ({
       </div>
       {selectedCategory ? (
         <CategoryFilters
+          key={selectedCategory}
           selectedCategory={selectedCategory}
           setFilteredItems={setFilteredItems}
           setCurrentPage={setCurrentPage}

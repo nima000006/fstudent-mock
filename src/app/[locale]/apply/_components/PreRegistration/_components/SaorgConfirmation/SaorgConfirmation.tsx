@@ -1,3 +1,4 @@
+import { USE_MOCK } from "@/configs/global";
 import React from "react";
 import { Form } from "antd";
 import { useTranslations } from "next-intl";
@@ -17,12 +18,12 @@ import { useSearchParams } from "next/navigation";
 import useAlert from "@/hooks/useAlert/useAlert";
 import { NetworkError } from "@/types/http-errors.interface";
 
-const SaorgConfirmation = ({data, prev, form }: SaorgConfirmationProps) => {
+const SaorgConfirmation = ({data, prev, next, form }: SaorgConfirmationProps) => {
   const params = useSearchParams();
   const router = useRouter();
   const { message } = useAlert();
   const t = useTranslations();
-  const requestId = params?.get("requestId");
+  const requestId = params?.get("requestId") ?? params?.get("info");
 
   //? ================================  Api Calls ================================
   // send info
@@ -34,7 +35,8 @@ const SaorgConfirmation = ({data, prev, form }: SaorgConfirmationProps) => {
   //* ================================ Util Functions ================================
   // on Success
   function onSuccess() {
-    router.replace({ pathname: "/profile" });
+    if (USE_MOCK) next();
+    else router.replace({ pathname: "/profile" });
   }
 
   // on Error
@@ -85,7 +87,7 @@ const SaorgConfirmation = ({data, prev, form }: SaorgConfirmationProps) => {
         {/* Info */}
         <CustomAlert
           message={t("what_is_saorg")}
-          description={t("saorg_definition")}
+          description={t(USE_MOCK ? "demo_saorg_description" : "saorg_definition")}
           showIcon
           type="info"
           closeIcon
@@ -98,7 +100,7 @@ const SaorgConfirmation = ({data, prev, form }: SaorgConfirmationProps) => {
             placeholder="32413213"
             rules={[REQUIRED_RULE]}
           />
-          <a href="https://www.saorg.ir/" className="flex gap-2">
+          {!USE_MOCK && <a href="https://www.saorg.ir/" className="flex gap-2">
             <IconAttachment
               width="16"
               height="16"
@@ -107,7 +109,7 @@ const SaorgConfirmation = ({data, prev, form }: SaorgConfirmationProps) => {
               fill="var(--primary-500)"
             />
             <span>www.saorg.ir</span>
-          </a>
+          </a>}
         </div>
         {/* buttons */}
         <div className="flex justify-between">

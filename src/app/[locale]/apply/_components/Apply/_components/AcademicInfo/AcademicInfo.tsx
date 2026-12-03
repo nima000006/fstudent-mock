@@ -1,4 +1,5 @@
 "use client";
+import { USE_MOCK } from "@/configs/global";
 import React, { useEffect, useState } from "react";
 import { Form } from "antd";
 import { useTranslations } from "next-intl";
@@ -49,7 +50,7 @@ const AcademicInfo = ({ next }: { next: () => void }) => {
     useState(false);
   const [form] = Form.useForm<FormType>();
 
-  const id = params.get("id");
+  const id = params.get("id") ?? (USE_MOCK ? "1001" : null);
   const infoId = params.get("info");
 
   //? ================================  Api Calls ================================
@@ -101,8 +102,8 @@ const AcademicInfo = ({ next }: { next: () => void }) => {
 
   useEffect(() => {
     if (isSuccess && data && infoId) {
-      setIsIdentificationNumberEnabled(data?.countryOfResidenceRequestId === 103);
-      setIsCountryOfStudyIran(data?.countryRequestId === 103);
+      setIsIdentificationNumberEnabled(data?.countryOfResidenceRequestId === (USE_MOCK ? 10 : 103));
+      setIsCountryOfStudyIran(data?.countryRequestId === (USE_MOCK ? 10 : 103));
       setIsDiploma(data?.degreeRequestId === 1);
       setDegreeNo(data?.degreeRequestId?.toString());
 
@@ -318,7 +319,7 @@ const AcademicInfo = ({ next }: { next: () => void }) => {
                 !isCountriesSuccess ? <div>{t("loading")}</div> : undefined
               }
               onChange={(value) => {
-                setIsCountryOfStudyIran(value === "103");
+                setIsCountryOfStudyIran(value === (USE_MOCK ? "10" : "103"));
               }}
             />
             <CustomInput
@@ -377,7 +378,7 @@ const AcademicInfo = ({ next }: { next: () => void }) => {
               })}
               onDropdownVisibleChange={(open) => setIsSelectCountriesOpen(open)}
               onChange={(value) => {
-                setIsIdentificationNumberEnabled(value === "103");
+                setIsIdentificationNumberEnabled(value === (USE_MOCK ? "10" : "103"));
               }}
               isLoading={countriesLoading}
               // notFoundContent={!isCountryResidenceSuccess ? <div>{t("loading")}</div> : undefined}

@@ -370,5 +370,11 @@
   "file_type_not_supported": "نوع الملف غير مدعوم",
   "error_size_exceed": "يجب أن يكون حجم الملف أقل من 2 ميجابايت",
   "download_error": "خطأ في التحميل",
-  "download_success": "تم التحميل بنجاح"
+  "download_success": "تم التحميل بنجاح",
+  "demo_apply_notice": "وضع تجريبي. استخدم بيانات وهمية فقط. لا تُرسل أي بيانات إلى الجامعة.",
+  "demo_documents_description": "استخدم المستندات النموذجية. لا تختَر جواز سفر أو مستندات هوية حقيقية.",
+  "demo_use_sample_documents": "استخدام المستندات النموذجية والمتابعة",
+  "demo_saorg_description": "أدخل رمز تأكيد وهميًا. لا يتم إجراء تحقق خارجي.",
+  "demo_payment_complete": "اكتمل الدفع التجريبي. لم يُخصم أي مبلغ.",
+  "demo_payment_button": "محاكاة الدفع"
 }

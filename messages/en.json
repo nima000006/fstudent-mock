@@ -375,5 +375,11 @@
   "file_type_not_supported": "File type not supported",
   "error_size_exceed": "File size should be under 2mg",
   "download_error": "Download error",
-  "download_success": "download success"
+  "download_success": "download success",
+  "demo_apply_notice": "Demo mode. Use only fictional details. Nothing is sent to the university.",
+  "demo_documents_description": "Use the built-in sample documents. Do not select real passports or identity documents.",
+  "demo_use_sample_documents": "Use sample documents and continue",
+  "demo_saorg_description": "Enter any fictional confirmation code. No external verification occurs.",
+  "demo_payment_complete": "Demo payment completed. No money was charged.",
+  "demo_payment_button": "Simulate payment"
 }

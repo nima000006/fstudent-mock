@@ -19,7 +19,7 @@ import { PaginationIcon } from "@/app/_components/core/paginationIcon";
 // const pageSize = 4; // Items per page
 
 const CanApply = ({
-  filteredItems: { degreeIds, groupId, fieldId, branchIds, provinceRegionIds, semesters },
+  filteredItems: { degreeIds, groupId, fieldId, branchIds, provinceRegionIds, semesters, countries },
   setCurrentPage,
   currentPage,
 }: {
@@ -48,6 +48,7 @@ const CanApply = ({
         fieldId: fieldId,
         groupId: groupId,
         branchIds: branchIds,
+        countries,
         provinceRegionIds: provinceRegionIds,
         semesters: semesters,
         pageNumber: currentPage - 1,
@@ -59,6 +60,7 @@ const CanApply = ({
     fieldId,
     groupId,
     branchIds,
+    countries,
     provinceRegionIds,
     semesters,
     currentPage,

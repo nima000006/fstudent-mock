@@ -1,16 +1,7 @@
 import { getRequest, postRequest } from "@/core/http-service/http-service";
 import { isMockEnabled, resolveMock } from "@/lib/mock/mockRequest";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import {
-  ALL_COURSES_BY_COURSE_ADVANCE_FILTER_REQUEST_RESULT_MOCK,
-  BRANCH_STUDY_GROUP_WITH_DEGREES_RESULT_LIST_MOCK,
-  COUNTRIES_BRANCH_GROUP_WITH_DEGREES_AND_FIELDS_RESULT_LIST_MOCK,
-  COURSE_DETAIL_RESULT_MOCK,
-  DEGREES_MODEL_LIST_MOCK,
-  FIELDS_OF_STUDY_RESULT_LIST_MOCK,
-  PROVINCE_BRANCH_GROUP_WITH_DEGREES_AND_FIELDS_RESULT_LIST_MOCK,
-  SEMESTER_BY_GROUP_ID_BRANCH_DEGREE_FIELD_RESULT_LIST_MOCK,
-} from "../helper/mock/studyFinderMockData";
+import {getStudyOptions, getMockCourses, getMockCourseDetail} from "@/lib/mock/studyCatalog";
 import {
   AllCoursesByCourseAdvanceFilterRequestModel,
   AllCoursesByCourseAdvanceFilterRequestOptions,
@@ -37,7 +28,7 @@ import {
 // get Degrees list
 const getDegreesByGroupId = (groupId: number | null): Promise<DegreesModel[]> => {
   if (isMockEnabled()) {
-    return resolveMock(DEGREES_MODEL_LIST_MOCK);
+    return resolveMock(getStudyOptions("degree", { group: groupId ? [groupId] : undefined }));
   }
   return getRequest<DegreesModel[]>(
     `fstudent-backend/api/v1/course/degreesByGroupId?studyGroupIdList=${groupId}`,
@@ -62,7 +53,7 @@ export const useDegreesByGroupId = (groupId: number | null) => {
 // get field of study list
 const getFieldsOfStudy = (model: FieldsOfStudyModel): Promise<FieldsOfStudyResult[]> => {
   if (isMockEnabled()) {
-    return resolveMock(FIELDS_OF_STUDY_RESULT_LIST_MOCK);
+    return resolveMock(getStudyOptions("field", {group: [model.groupId], degree: model.degreeIds}));
   }
   return postRequest<FieldsOfStudyModel, FieldsOfStudyResult[]>(
     "fstudent-backend/api/v1/course/getAllFieldsWithDegreesAndGroupId",
@@ -92,7 +83,7 @@ const getBranchStudyGroupWithDegrees = (
   model: BranchStudyGroupWithDegreesModel
 ): Promise<BranchStudyGroupWithDegreesResult[]> => {
   if (isMockEnabled()) {
-    return resolveMock(BRANCH_STUDY_GROUP_WITH_DEGREES_RESULT_LIST_MOCK);
+    return resolveMock(getStudyOptions("branch", {group: [model.studyGroupId], degree: model.degrees, field: model.fields}));
   }
   return postRequest<BranchStudyGroupWithDegreesModel, BranchStudyGroupWithDegreesResult[]>(
     "fstudent-backend/api/v1/branch/branchStudyGroupWithDegrees&fields",
@@ -126,7 +117,7 @@ const getSemesterByGroupIdBranchDegreeField = (
   model: SemesterByGroupIdBranchDegreeFieldModel
 ): Promise<SemesterByGroupIdBranchDegreeFieldResult[]> => {
   if (isMockEnabled()) {
-    return resolveMock(SEMESTER_BY_GROUP_ID_BRANCH_DEGREE_FIELD_RESULT_LIST_MOCK);
+    return resolveMock(getStudyOptions("semester", {group: [model.studyGroupId], degree: model.degreeIds, field: model.fieldIds, branch: model.branchIds}));
   }
   return postRequest<
     SemesterByGroupIdBranchDegreeFieldModel,
@@ -163,7 +154,7 @@ const getCountriesBranchGroupWithDegreesAndFields = (
   model: CountriesBranchGroupWithDegreesAndFieldsModel
 ): Promise<CountriesBranchGroupWithDegreesAndFieldsResult[]> => {
   if (isMockEnabled()) {
-    return resolveMock(COUNTRIES_BRANCH_GROUP_WITH_DEGREES_AND_FIELDS_RESULT_LIST_MOCK);
+    return resolveMock(getStudyOptions("country", {group: [model.studyGroupId], degree: model.degrees, field: model.fields, branch: model.branches, semester: model.semesters}));
   }
   return postRequest<
     CountriesBranchGroupWithDegreesAndFieldsModel,
@@ -200,7 +191,7 @@ const getProvinceBranchGroupWithDegreesAndFields = (
   model: ProvinceBranchGroupWithDegreesAndFieldsModel
 ): Promise<ProvinceBranchGroupWithDegreesAndFieldsResult[]> => {
   if (isMockEnabled()) {
-    return resolveMock(PROVINCE_BRANCH_GROUP_WITH_DEGREES_AND_FIELDS_RESULT_LIST_MOCK);
+    return resolveMock(getStudyOptions("province", {group: [model.studyGroupId], degree: model.degrees, field: model.fields, branch: model.branches, semester: model.semesters, country: model.regions}));
   }
   return postRequest<
     ProvinceBranchGroupWithDegreesAndFieldsModel,
@@ -237,7 +228,7 @@ const getAllCoursesByCourseAdvanceFilterRequest = (
   model: AllCoursesByCourseAdvanceFilterRequestModel
 ): Promise<AllCoursesByCourseAdvanceFilterRequestResult> => {
   if (isMockEnabled()) {
-    return resolveMock(ALL_COURSES_BY_COURSE_ADVANCE_FILTER_REQUEST_RESULT_MOCK);
+    return resolveMock(getMockCourses(model));
   }
   return postRequest<
     AllCoursesByCourseAdvanceFilterRequestModel,
@@ -266,10 +257,7 @@ export const useAllCoursesByCourseAdvanceFilterRequest = ({
 // get course detail
 const getCourseDetail = (courseId: string): Promise<CourseDetailResult> => {
   if (isMockEnabled()) {
-    return resolveMock({
-      ...COURSE_DETAIL_RESULT_MOCK,
-      id: Number(courseId) || COURSE_DETAIL_RESULT_MOCK.id,
-    });
+    return Promise.resolve().then(() => resolveMock(getMockCourseDetail(Number(courseId))));
   }
   return getRequest<CourseDetailResult>(
     `fstudent-backend/api/v1/course/courseDetail/${courseId}`,

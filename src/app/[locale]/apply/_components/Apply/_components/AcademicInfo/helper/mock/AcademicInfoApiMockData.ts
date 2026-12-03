@@ -11,7 +11,7 @@ import type {
 } from "../../_api/AcademicInfoApi.types";
 
 export const ALL_DEGREE_RESPONSE_LIST_MOCK: AllDegreeResponse[] = [
-  { id: 1, title: "کاردانی", description: "Associate degree" },
+  { id: 1, title: "دیپلم", description: "High school diploma" },
   { id: 2, title: "کارشناسی", description: "Bachelor degree" },
   { id: 3, title: "کارشناسی ارشد", description: "Master degree" },
   { id: 4, title: "دکتری", description: "Doctoral degree" },
@@ -32,8 +32,8 @@ export const ALL_FIELD_RESPONSE_MOCK: AllFieldResponse = ALL_FIELD_RESPONSE_LIST
 /** Fields returned by `fieldByDegree/:id` — keyed by degree id. */
 export const FIELDS_BY_DEGREE_MOCK: Record<number, FieldsOfStudyById> = {
   1: [
-    { id: 201, title: "فناوری اطلاعات", description: null },
-    { id: 202, title: "حسابداری", description: null },
+    { id: 201, title: "ریاضی فیزیک", description: null },
+    { id: 202, title: "علوم انسانی", description: null },
   ],
   2: [
     { id: 101, title: "مهندسی کامپیوتر", description: null },
@@ -153,3 +153,6 @@ export const APPLYING_FOR_FOLLOWING_RESPONSE_MOCK: ApplyingForFollowingResponse 
 };
 
 export const APPLY_INSERT_REQUEST_ID_MOCK = 9001;
+
+export const DEMO_ACADEMIC_FIELDS_EN: Record<number, string> = {101: "Computer Engineering", 102: "Electrical Engineering", 103: "Business Administration", 106: "English Language", 201: "Mathematics and Physics", 202: "Humanities", 301: "Artificial Intelligence", 302: "Business Administration", 303: "International Relations", 401: "Data Science", 402: "Biotechnology"};
+export const DEMO_CITIZENSHIPS_EN = ["Iranian", "Afghan", "Iraqi", "Turkish", "Other"];

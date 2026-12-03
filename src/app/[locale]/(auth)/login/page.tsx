@@ -1,4 +1,6 @@
 "use client";
+import { USE_MOCK } from "@/configs/global";
+import DemoAuthForm from "../_components/DemoAuthForm";
 import AuthLogo from "@/app/_components/pageComponents/_shared/AuthLogo/AuthLogo";
 import { Tabs, TabsProps } from "antd";
 import { useEffect, useState } from "react";
@@ -60,6 +62,8 @@ const Login = () => {
   const onChange = (key: string) => {
     setCurrentItem(key);
   };
+  if (USE_MOCK) return <DemoAuthForm mode="login" accountCreated={params.get("created") === "1"} />;
+
   return (
     <main className="mt-10 p-0 md:p-6 bg-transparent md:bg-bg-1  max-w-[93%] md:max-w-[90%] lg:max-w-[50%] mx-auto flex justify-center items-center rounded-3xl login-page-container">
       <section className="flex flex-col gap-4 bg-bg-0 dark:bg-red custom-login p-2 md:p-6 rounded-3xl w-full">

@@ -1,22 +1,23 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { USE_MOCK } from "@/configs/global";
 import { Steps } from "antd";
 import { useTranslations } from "next-intl";
 import PreregistrationStep from "./_components/PreRegistration/PreregistrationStep";
 import ApplyStep from "./_components/Apply/ApplyStep";
 
-const Apply = (props: { searchParams: { step: string } }) => {
-  const searchParams = props.searchParams;
-  const step = +searchParams?.step - 1;
-
-  const [outerStep, setOuterStep] = useState(step ? step : 0);
+const ApplyContent = () => {
+  const params = useSearchParams();
+  const [previousStage, setPreviousStage] = useState(false);
+  const outerStep = params.get("step") === "2" && !previousStage ? 1 : 0;
 
   const t = useTranslations();
 
   //* ================================ Util Functions ================================
 
   const prev = () => {
-    setOuterStep(outerStep - 1);
+    setPreviousStage(true);
   };
 
   const applyContent = [
@@ -32,6 +33,7 @@ const Apply = (props: { searchParams: { step: string } }) => {
 
   return (
     <main className="flex flex-col gap-6 md:gap-10 2xl:gap-20 py-4 md:py-6 2xl:py-10 px-4 md:px-8 2xl:px-[124px]">
+      {USE_MOCK && <p role="note">{t("demo_apply_notice")}</p>}
       {/* stepper */}
       <section>
         <Steps
@@ -51,4 +53,6 @@ const Apply = (props: { searchParams: { step: string } }) => {
   );
 };
 
-export default Apply;
+export default function Apply() {
+  return <Suspense fallback={null}><ApplyContent /></Suspense>;
+}

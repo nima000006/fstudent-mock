@@ -32,7 +32,7 @@ export type AdditionalFormType = {
   fatherName: string;
   fatherNationality: SelectType;
   province: SelectType;
-  residenceCity: string;
+  residenceCity: SelectType;
   postalCode: string;
   residentialAddress: string;
   saorgCode:string
@@ -53,6 +53,8 @@ export type  CountryResidence ={
   maritalId: number,
   maritalTitle: string,
   middleName: string,
+  residenceRegionId?: number;
+  residenceRegionTitle?: string;
   nationalityId: number ,
   nationalityTitle: string,
   parentNationalityId: number,

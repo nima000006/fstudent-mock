@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { getSession } from "next-auth/react";
 import RequestCard from "./_components/RequestCard/RequestCard/RequestCard";
@@ -18,12 +19,12 @@ import { userLogout } from "@/actions/auth/authActions";
 import useAlert from "@/hooks/useAlert/useAlert";
 import "./_page.css";
 
-const Profile = (props: { searchParams: { id: string } }) => {
-  const searchParams = props?.searchParams;
-  const id = searchParams?.id ?? "0";
+const Profile = () => {
+  const searchParams = useSearchParams();
+  const requestedMenu = Number(searchParams.get("id"));
+  const id = Number.isInteger(requestedMenu) && requestedMenu >= 0 && requestedMenu <= 4 ? requestedMenu : 0;
   const t = useTranslations("");
   const [signOutState, signOutAction] = useFormState(userLogout, undefined);
-  const [activeMenu, setActiveMenu] = useState<number>(0);
   const { message } = useAlert();
 
   const router = useRouter();
@@ -39,11 +40,6 @@ const Profile = (props: { searchParams: { id: string } }) => {
 
   //? ================================ Effects ================================
   useEffect(() => {
-    router.replace({ pathname: "/profile", query: { id } });
-    handelMenuClick(+id);
-  }, [id, router]);
-
-  useEffect(() => {
     if (signOutState?.isSuccess) {
       const fetchSession = async () => await getSession();
       fetchSession();
@@ -56,24 +52,22 @@ const Profile = (props: { searchParams: { id: string } }) => {
   const userFullName =
     `${userInfo?.firstname || ""} ${userInfo?.lastname || ""}`.trim() || "User";
   const handelMenuClick = (index: number) => {
-    setActiveMenu(index);
-
     // send index to url
     router.replace({ pathname: "/profile", query: { id: index } });
   };
 
   const profileItems = [
-    t("all", { data: requestCountData?.totalCount }),
-    t("pending_request", { data: requestCountData?.pendingCount }),
-    t("confirmed", { data: requestCountData?.confirmedCount }),
-    t("rejected_request", { data: requestCountData?.rejectedCount }),
-    t("returned_request", { data: requestCountData?.returnedCount }),
+    t("all", { data: requestCountData?.totalCount ?? 0 }),
+    t("pending_request", { data: requestCountData?.pendingCount ?? 0 }),
+    t("confirmed", { data: requestCountData?.confirmedCount ?? 0 }),
+    t("rejected_request", { data: requestCountData?.rejectedCount ?? 0 }),
+    t("returned_request", { data: requestCountData?.returnedCount ?? 0 }),
   ];
 
   //* ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲ Main TSX ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲ */
   return (
     <section className="grid md:grid-cols-5 px-4 py-6 md:p-6 2xl:px-[124px] 2xl:py-10">
-      <aside className=" bg-bg-1 p-2 rounded-[10px] col-span-1 hidden md:grid h-screen">
+      <aside className=" bg-bg-1 p-2 rounded-[10px] col-span-1 grid md:h-screen">
         <Div className="flex flex-col justify-between" loading={isRequestCountLoading}>
           <div>
             <h1 className="mb-3 px-4 py-[9px]">{t("requests")}</h1>
@@ -81,11 +75,10 @@ const Profile = (props: { searchParams: { id: string } }) => {
               <ul className="flex flex-col gap-3">
                 {profileItems?.map((item, index) => (
                   <li
-                    className={`py-[9px] pl-10 pr-4 rounded-lg cursor-pointer ${activeMenu === index && "bg-primary-500 dark:bg-surface-blue"}`}
-                    key={item}
-                    onClick={() => handelMenuClick(index)}
-                  >
-                    {item}
+                    key={index}>
+                    <button type="button" aria-pressed={id === index} className={`w-full text-start py-[9px] ps-10 pe-4 rounded-lg cursor-pointer ${id === index ? "bg-primary-500 dark:bg-surface-blue" : ""}`} onClick={() => handelMenuClick(index)}>
+                      {item}
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -120,7 +113,7 @@ const Profile = (props: { searchParams: { id: string } }) => {
         </Div>
       </aside>
 
-      <main className="flex flex-col col-span-4 h-screen overflow-y-auto scrollbar">
+      <main className="flex flex-col col-span-4 md:h-screen md:overflow-y-auto scrollbar">
         <Div
           loading={isProfileLoading}
           className="flex flex-col gap-4 p-4 md:px-6 md:py-8 2xl:px-8 2xl:py-10"
@@ -146,4 +139,6 @@ const Profile = (props: { searchParams: { id: string } }) => {
   );
 };
 
-export default Profile;
+export default function ProfilePage() {
+  return <Suspense fallback={null}><Profile /></Suspense>;
+}

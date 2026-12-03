@@ -1,4 +1,6 @@
 "use client";
+import { USE_MOCK } from "@/configs/global";
+import DemoAuthForm from "../_components/DemoAuthForm";
 import AuthLogo from "@/app/_components/pageComponents/_shared/AuthLogo/AuthLogo";
 import { useState } from "react";
 import ForgetPasswordFirstStep from "./_components/ForgetPasswordFirstStep/ForgetPasswordFirstStep";
@@ -19,6 +21,8 @@ const ForgetPassword = () => {
     4: <SelectMethodMobile setStep={setStep}  />, //step between 1 and 2 just for mobile 
     5: <ForgetPasswordLastStepMobile />, //last step just for mobile 
   };
+  if (USE_MOCK) return <DemoAuthForm mode="recovery" />;
+
   return (
     <ForgetPasswordManagerProvider>
       <main className="mt-10 p-0 md:p-6 bg-transparent md:bg-bg-1  max-w-[93%] md:max-w-[90%] lg:max-w-[50%] mx-auto flex justify-center items-center rounded-3xl">
