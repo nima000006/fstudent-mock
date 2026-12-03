@@ -6,4 +6,4 @@ type customProps = {
   iconHeight?: string;
 };
 
-export type CategorySelectCardProps = customProps & React.HTMLAttributes<HTMLDivElement>;
+export type CategorySelectCardProps = customProps & React.ButtonHTMLAttributes<HTMLButtonElement>;

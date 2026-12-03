@@ -1,3 +1,4 @@
+import { isMockEnabled, resolveMock } from "@/lib/mock/mockRequest";
 import { updateRequest } from "@/core/http-service/http-service";
 import { NetworkError } from "@/types/network-error.interface";
 import { useMutation } from "@tanstack/react-query";
@@ -18,7 +19,7 @@ type UpdateStudentModel = {
 };
 
 const updateStudentWithoutExternalToken = (model: UpdateStudentModel): Promise<boolean> =>
-  updateRequest<UpdateStudentModel, boolean>(
+  isMockEnabled() ? resolveMock(true) : updateRequest<UpdateStudentModel, boolean>(
     // "/auth/api/v1/auth/registerUserWithEmailAndTelegram",
     "/fstudent-backend/api/v1/fStudent/updateFStudent",
     model

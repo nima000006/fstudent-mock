@@ -9,7 +9,9 @@ const CategorySelectCard = ({
   ...rest
 }: CategorySelectCardProps) => {
   return (
-    <div
+    <button
+      type="button"
+      aria-pressed={isActive}
       className={`flex items-center gap-2 p-1 md:p-2 ${isActive ? "bg-primary-600" : "bg-bg-1"} rounded-xl cursor-pointer`}
       {...rest}
     >
@@ -22,7 +24,7 @@ const CategorySelectCard = ({
         stroke="0"
       />
       <span className={`${isActive ? "text-neutral-50" : "text-text-50"}`}>{title}</span>
-    </div>
+    </button>
   );
 };
 

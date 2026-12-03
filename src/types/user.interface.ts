@@ -3,6 +3,7 @@ export interface User {
 }
 
 export interface UserToken {
+  id?: string;
   email: string;
   mobileNumber: string;
   sub: string;

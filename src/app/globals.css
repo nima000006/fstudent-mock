@@ -28,6 +28,7 @@
     font-weight: 400;
   }
   :root {
+    --roboto: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     --color-primary: theme("colors.primary");
     --color-secondary: theme("colors.secondary");
     --color-accent: theme("colors.accent");
@@ -351,6 +352,7 @@
     font-weight: 400;
   }
   :root {
+    --roboto: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     --color-primary: theme("colors.primary");
     --color-secondary: theme("colors.secondary");
     --color-accent: theme("colors.accent");

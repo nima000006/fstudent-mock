@@ -1,3 +1,5 @@
+import { isMockEnabled } from "@/lib/mock/mockRequest";
+import { setMockStatus } from "@/lib/mock/admissionsDemo";
 import { updateRequest } from "@/core/http-service/http-service";
 import { useMutation } from "@tanstack/react-query";
 import {
@@ -10,7 +12,7 @@ const sendPreRegistration = (
   model: SendPreRegistrationRequest,
   id: string | null
 ): Promise<number> =>
-  updateRequest<SendPreRegistrationRequest, number>(
+  isMockEnabled() ? setMockStatus(Number(id), 3) : updateRequest<SendPreRegistrationRequest, number>(
     `/fstudent-backend/api/v1/fStudent/updateRequest/secondary/${id}`,
     model
   );

@@ -374,5 +374,11 @@
   "file_type_not_supported": "Dosya türü desteklenmiyor",
   "error_size_exceed": "Dosya boyutu 2 MB'ın altında olmalıdır",
   "download_error": "İndirme hatası",
-  "download_success": "İndirme başarılı"
+  "download_success": "İndirme başarılı",
+  "demo_apply_notice": "Demo modu. Yalnızca kurgusal bilgiler kullanın. Üniversiteye hiçbir bilgi gönderilmez.",
+  "demo_documents_description": "Yerleşik örnek belgeleri kullanın. Gerçek pasaport veya kimlik belgesi seçmeyin.",
+  "demo_use_sample_documents": "Örnek belgelerle devam et",
+  "demo_saorg_description": "Kurgusal bir onay kodu girin. Harici doğrulama yapılmaz.",
+  "demo_payment_complete": "Demo ödeme tamamlandı. Ücret alınmadı.",
+  "demo_payment_button": "Ödemeyi simüle et"
 }

@@ -1,3 +1,4 @@
+import { USE_MOCK } from "@/configs/global";
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
@@ -203,7 +204,7 @@ const UploadingApplyDocument = ({
         transcript: transcriptFile?.url,
         passportPhoto: passportPhotoFile?.url,
         passportFirstPage: firstPassportPageFile?.url,
-        preUniversity: sopFile?.url,
+        preUniversity: preUniversityFile?.url,
         cv: cvFile?.url,
         sop: sopFile?.url,
         residenceCertificate: residenceFile?.url,
@@ -274,6 +275,11 @@ const UploadingApplyDocument = ({
 
   // onNextClickHandler
   const onNextClickHandler = async () => {
+    if (USE_MOCK && infoId) {
+      // Mock requests are testable without anyone uploading identity documents.
+      submitAddFiles({ files: [1, 2, 3, 4, 6, 7, 8, 9], requestId: +infoId });
+      return;
+    }
     await form.validateFields();
     const files = [
       degreeFileName,
@@ -316,7 +322,7 @@ const UploadingApplyDocument = ({
       {/* alert */}
       <CustomAlert
         message={t("please_consider")}
-        description={t("apply_uploading_document_description")}
+        description={t(USE_MOCK ? "demo_documents_description" : "apply_uploading_document_description")}
         showIcon
         type="warning"
         closeIcon
@@ -602,7 +608,7 @@ const UploadingApplyDocument = ({
           loading={isAddFilesPending}
           type="primary"
         >
-          {t("next_step")}
+          {t(USE_MOCK ? "demo_use_sample_documents" : "next_step")}
         </CustomButton>
       </div>
     </div>

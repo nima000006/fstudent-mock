@@ -17,6 +17,12 @@ import { Problem } from "./types/http-errors.interface";
 import { API_URL, USE_MOCK } from "./configs/global";
 import { JWT } from "next-auth/jwt";
 import {
+  authenticateDemoAccount,
+  DemoAccountError,
+  parseDemoCredentials,
+} from "./lib/demo-auth/accounts";
+
+import {
   createMockEmailLoginResponse,
   createMockLegacyLoginResponse,
   createMockMobileLoginResponse,
@@ -32,6 +38,7 @@ declare module "next-auth" {
     refreshToken?: string;
     expiresIn?: number;
     refreshExpiresIn?: number;
+    demoAccount?: boolean;
   }
   interface Session {
     user: UserToken;
@@ -52,6 +59,7 @@ declare module "next-auth/jwt" {
     refreshTokenExpires?: number;
     role?: string;
     error?: "RefreshTokenError";
+    demoAccount?: boolean;
   }
 }
 
@@ -60,6 +68,13 @@ export class AuthorizeError extends CredentialsSignin {
   constructor(err: Problem) {
     super();
     this.problem = err;
+  }
+}
+
+class DemoSignInError extends CredentialsSignin {
+  constructor(code: "invalid" | "unavailable" | "try_later") {
+    super();
+    this.code = code;
   }
 }
 
@@ -258,6 +273,50 @@ export const {
     maxAge: 30 * 24 * 60 * 60, // 30 days
   },
   providers: [
+    ...(USE_MOCK ? [
+      CredentialsProvider({
+        id: "demo-email-credential",
+        name: "F-Student demo",
+        credentials: { email: {}, password: {} },
+        async authorize(credential, request) {
+          try {
+            const { email, password } = parseDemoCredentials(credential.email, credential.password);
+            const base = createMockEmailLoginResponse();
+            if (isMockEmailLogin(email, password)) {
+              return {
+                id: "demo-seeded-student",
+                sub: "demo-seeded-student",
+                email: base.email,
+                name: `${base.firstname} ${base.lastname}`,
+                firstname: base.firstname,
+                lastname: base.lastname,
+                mobileNumber: base.mobileNumber,
+                accessToken: base.token,
+                expiresIn: base.expiresIn,
+                demoAccount: true,
+              };
+            }
+            const account = await authenticateDemoAccount(email, password, request.headers);
+            const [firstname, ...rest] = account.display_name.split(" ");
+            return {
+              id: account.id,
+              sub: account.id,
+              email: account.email,
+              name: account.display_name,
+              firstname,
+              lastname: rest.join(" "),
+              mobileNumber: "",
+              accessToken: base.token,
+              expiresIn: base.expiresIn,
+              demoAccount: true,
+            };
+          } catch (error) {
+            const code = error instanceof DemoAccountError ? error.code : "unavailable";
+            throw new DemoSignInError(code === "duplicate" ? "invalid" : code);
+          }
+        },
+      }),
+    ] : []),
     // Email Login (Legacy)
     CredentialsProvider({
       id: "email-credential",
@@ -485,6 +544,7 @@ export const {
 
         const now = Date.now();
 
+        token.demoAccount = user.demoAccount;
         token.accessToken = user?.accessToken;
         token.refreshToken = user?.refreshToken;
 
@@ -529,6 +589,14 @@ export const {
           token.email = (user as unknown as Record<string, unknown>).email as string;
         }
 
+        return token;
+      }
+
+      // Demo bearer tokens are for mock endpoints only and never hit the live refresh API.
+      if (token.demoAccount) {
+        if (Date.now() >= (token.accessTokenExpires ?? 0)) {
+          return { ...token, accessToken: "", error: "RefreshTokenError" as const };
+        }
         return token;
       }
 

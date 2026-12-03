@@ -9,7 +9,7 @@ import {
   errorHandler,
   networkErrorStrategy,
 } from "@/core/http-service/http-error-strategies";
-import { API_URL } from "@/configs/global";
+import { API_URL, USE_MOCK } from "@/configs/global";
 import { ApiError } from "@/types/http-errors.interface";
 import { getSession, signOut } from "next-auth/react";
 import { getLocaleFromCookies } from "@/lib/getLocaleFromCookies";
@@ -128,6 +128,7 @@ httpService.interceptors.response.use(
 );
 
 async function apiBase<T>(url: string, options?: CustomAxiosRequestConfig): Promise<T> {
+  if (USE_MOCK) throw new Error("This endpoint is unavailable in the local demo.");
   const response: AxiosResponse = await httpService(url, options);
   return response.data as T;
 }

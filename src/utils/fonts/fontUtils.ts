@@ -1,5 +1,4 @@
 import localFont from "next/font/local";
-import { Roboto } from "next/font/google";
 
 export const dana = localFont({
   src: [
@@ -35,11 +34,4 @@ export const dana = localFont({
     },
   ],
   variable: "--dana",
-});
-
-export const roboto = Roboto({
-  weight: ["400"],
-  subsets: ["latin"],
-  variable: "--roboto",
-  display: "swap",
 });

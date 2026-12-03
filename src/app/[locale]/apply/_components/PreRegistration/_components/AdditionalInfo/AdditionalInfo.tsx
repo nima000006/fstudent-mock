@@ -62,7 +62,7 @@ const AdditionalInfo = ({data,countryResidenceLoading, next, outerStepPrev, form
     data: province,
     isFetching: provinceLoading,
     isSuccess: isProvinceSuccess,
-  } = usePreRegistrationProvince(data?.nationalityId ?? null) ;
+  } = usePreRegistrationProvince(data?.residenceRegionId ?? data?.nationalityId ?? null) ;
 
   // get city
   const {
@@ -91,7 +91,8 @@ const AdditionalInfo = ({data,countryResidenceLoading, next, outerStepPrev, form
   //* ================================ Util Functions ================================
   const handleProvinceChange = (value: number) => {
     setSelectedProvinceId(value);
-    setIsProvinceSelected(true);
+    setIsProvinceSelected(Boolean(value));
+    form.setFieldValue("residenceCity", undefined);
   };
 
   return (
@@ -194,7 +195,7 @@ const AdditionalInfo = ({data,countryResidenceLoading, next, outerStepPrev, form
             <Div loading={countryResidenceLoading} className="grid grid-cols-1 2xl:grid-cols-3 gap-3 2xl:gap-4">
               <SingleVerticalItem
                 title="country_of_residence"
-                value={data?.nationalityTitle}
+                value={data?.residenceRegionTitle ?? data?.nationalityTitle}
               />
               <CustomSelect
                 name="province"
@@ -252,7 +253,7 @@ const AdditionalInfo = ({data,countryResidenceLoading, next, outerStepPrev, form
           <CustomButton
             icon={<LeftOrRightArrowIcon position="right" />}
             iconPosition="end"
-            onClick={next}
+            onClick={() => form.validateFields().then(next).catch(() => undefined)}
           >
             {t("next_step")}
           </CustomButton>

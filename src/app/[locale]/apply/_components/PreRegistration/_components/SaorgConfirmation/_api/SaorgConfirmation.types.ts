@@ -8,6 +8,7 @@ import { NetworkError } from "@/types/http-errors.interface";
 export type SaorgConfirmationProps = {
   data: CountryResidence | undefined;
   prev: () => void;
+  next: () => void;
   form: FormInstance<AdditionalFormType>;
 };
 

@@ -167,5 +167,6 @@ export default async function middleware(req: NextRequest) {
 
 // Config to match all necessary routes
 export const config = {
+  runtime: "nodejs",
   matcher: ["/((?!_next|_vercel|.*\\..*|api).*)"], // Match all pages except internal/asset paths
 };

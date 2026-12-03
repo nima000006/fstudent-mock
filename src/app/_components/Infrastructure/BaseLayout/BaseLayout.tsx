@@ -1,5 +1,5 @@
 import QueryProvider from "@/providers/react-query-provider";
-import { dana, roboto } from "@/utils/fonts/fontUtils";
+import { dana } from "@/utils/fonts/fontUtils";
 import { getTextDirection } from "@/utils/global/globalUtil";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { NextIntlClientProvider } from "next-intl";
@@ -26,7 +26,7 @@ export default async function BaseLayout({ children, locale }: BaseLayoutProps) 
     <html
       lang={locale}
       dir={getTextDirection(locale)}
-      className={`${dana.variable} ${roboto.variable} scroll-smooth`}
+      className={`${dana.variable} scroll-smooth`}
       suppressHydrationWarning
     >
       <body

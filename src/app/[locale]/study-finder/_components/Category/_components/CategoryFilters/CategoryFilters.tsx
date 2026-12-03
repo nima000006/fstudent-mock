@@ -213,6 +213,7 @@ const CategoryFilters = ({
           />
           <CustomSelect
             name="field"
+            disabled={selectedItems.degree.length === 0 || isFieldsOfStudyLoading}
             maxTagCount="responsive"
             label={t("field_of_study")}
             placeholder={t("select_your_preferred_field_of_study")}
@@ -233,6 +234,7 @@ const CategoryFilters = ({
           />
           <CustomSelect
             name="branch"
+            disabled={selectedItems.fieldOfStudy.length === 0 || isBranchStudyGroupWithDegreesLoading}
             maxTagCount="responsive"
             label={t("branch")}
             placeholder={t("select_your_preferred_branch")}
@@ -255,6 +257,7 @@ const CategoryFilters = ({
           />
           <CustomSelect
             name="semester"
+            disabled={selectedItems.branch.length === 0 || isSemesterByGroupIdBranchDegreeFieldLoading}
             maxTagCount="responsive"
             label={t("semester")}
             placeholder={t("select_your_preferred_semester")}
@@ -277,6 +280,7 @@ const CategoryFilters = ({
           />
           <CustomSelect
             name="country"
+            disabled={selectedItems.semester.length === 0 || isCountriesBranchGroupWithDegreesAndFieldsLoading}
             maxTagCount="responsive"
             label={t("country")}
             placeholder={t("select_your_preferred_country")}
@@ -300,6 +304,7 @@ const CategoryFilters = ({
           />
           <CustomSelect
             name="province"
+            disabled={selectedItems.country.length === 0 || isProvinceBranchGroupWithDegreesAndFieldsLoading}
             maxTagCount="responsive"
             label={t("province")}
             placeholder={t("select_your_preferred_city")}

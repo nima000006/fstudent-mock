@@ -1,3 +1,5 @@
+import { isMockEnabled, resolveMock } from "@/lib/mock/mockRequest";
+import { getMockFiles, saveMockFiles } from "@/lib/mock/admissionsDemo";
 import {
   getRequest,
   postRequestWithUpload,
@@ -17,7 +19,7 @@ type uploadFileRequest = {
 };
 
 const uploadFile = (model: uploadFileRequest): Promise<number> =>
-  postRequestWithUpload<uploadFileRequest["formData"], number>(
+  isMockEnabled() ? resolveMock(Number(model.typeFileId) + 1) : postRequestWithUpload<uploadFileRequest["formData"], number>(
     `/fstudent-backend/api/v1/file/uploadFile?typeFileId=${model?.typeFileId}`,
     // `/fstudent-backend/api/v1/file/uploadFile?typeFileId=${model?.typeFileId}`,
     model?.formData
@@ -42,6 +44,7 @@ type FilesRequests = {
   requestId: number;
 };
 const addFilesToRequest = (model: FilesRequests): Promise<number> => {
+  if (isMockEnabled()) return saveMockFiles(model.requestId, model.files.map((id) => id - 1));
   return updateRequest<FilesRequests, number>(
     "/fstudent-backend/api/v1/request/addFilesToRequest",
     model
@@ -68,7 +71,7 @@ type GetRequestFiles = {
   url: string;
 }[];
 const getRequestFiles = (id: string | null): Promise<GetRequestFiles> =>
-  getRequest<GetRequestFiles>(`fstudent-backend/api/v1/request/files?requestId=${id}`);
+  isMockEnabled() ? getMockFiles(Number(id)) : getRequest<GetRequestFiles>(`fstudent-backend/api/v1/request/files?requestId=${id}`);
 
 export const useGetRequestFiles = (id: string | null) => {
   const { data, isFetching, isSuccess } = useQuery({
@@ -100,8 +103,18 @@ type GetRequiredFiles = {
   residenceCertificate: REQUERYFILES | null;
   preUniversityCertificate: REQUERYFILES | null;
 };
-const getRequiredFiles = (id: string | null): Promise<GetRequiredFiles> =>
-  getRequest<GetRequiredFiles>(`/fstudent-backend/api/v1/request/${id}/required-files`);
+const getRequiredFiles = (id: string | null): Promise<GetRequiredFiles> => {
+  if (isMockEnabled()) {
+    const file = (fileTypeId: number, fileTypeTitle: string) => ({ fileTypeId, fileTypeTitle, isRequired: true, shouldShow: true });
+    return resolveMock({
+      degree: file(0, "Degree"), transcript: file(1, "Transcript"),
+      passport: file(2, "Passport"), residenceCertificate: file(3, "Residence"),
+      passportPhoto: file(5, "Photo"), cv: file(6, "CV"),
+      sop: file(7, "Statement of purpose"), preUniversityCertificate: file(8, "Pre-university"),
+    });
+  }
+  return getRequest<GetRequiredFiles>(`/fstudent-backend/api/v1/request/${id}/required-files`);
+};
 
 export const useGetRequiredFiles = (id: string | null) => {
   const { data, isFetching, isSuccess } = useQuery({
